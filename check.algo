@@ -1,0 +1,41 @@
+ALGORITHM StatPhrase
+
+VAR
+    phrase : STRING;
+    i, longueur, nb_mots, nb_voyelles : INTEGER;
+    caractere : CHAR;
+
+BEGIN
+
+    WRITE("Entrer une phrase se terminant par un point : ");
+    READ(phrase);
+
+    longueur := 0;
+    nb_mots := 0;
+    nb_voyelles := 0;
+
+    FOR i := 1 TO LENGTH(phrase) DO
+        caractere := phrase[i];
+
+        IF caractere <> '.' THEN
+            longueur := longueur + 1;
+        END_IF
+
+        IF caractere = ' ' THEN
+            nb_mots := nb_mots + 1;
+        END_IF
+
+        IF caractere = 'a' OR caractere = 'e' OR caractere = 'i' OR caractere = 'o' OR caractere = 'u' OR caractere = 'y' OR
+           caractere = 'A' OR caractere = 'E' OR caractere = 'I' OR caractere = 'O' OR caractere = 'U' OR caractere = 'Y' THEN
+            nb_voyelles := nb_voyelles + 1;
+        END_IF
+
+    END_FOR
+
+    nb_mots := nb_mots + 1;
+
+    WRITE("Longueur = ", longueur);
+    WRITE("Nombre de mots = ", nb_mots);
+    WRITE("Nombre de voyelles = ", nb_voyelles);
+
+END
